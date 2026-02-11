@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MCU Inspiring Quotes</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+      max-width: 900px;
+    }
+    .quote {
+      font-size: 28px;
+      font-weight: bold;
+      line-height: 1.6;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+    .quote.show {
+      opacity: 1;
+    }
+    .author {
+      margin-top: 16px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+    .author.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="quote" id="quoteText"></div>
+    <div class="author" id="quoteAuthor"></div>
+  </div>
+
+  <script>
+    const INTERVAL = 10000; // 10 seconds
+    const quotes = [
+      { t: "Sometimes you gotta run before you can walk.", a: "Tony Stark" },
+      { t: "It’s not about how much we lost, it’s about how much we have left.", a: "Tony Stark" },
+      { t: "I shouldn’t be alive… unless it was for a reason.", a: "Tony Stark" },
+      { t: "We create our own demons.", a: "Tony Stark" },
+      { t: "Part of the journey is the end.", a: "Tony Stark" },
+      { t: "I love you 3000.", a: "Tony Stark" },
+      { t: "I just finally know what I have to do. And I know in my heart that it’s right.", a: "Tony Stark" },
+      { t: "Is it better to be feared or respected? I say, is it too much to ask for both?", a: "Tony Stark" },
+      { t: "They say that the best weapon is one you never have to fire. I respectfully disagree. I prefer the weapon you only have to fire once.", a: "Tony Stark" },
+      { t: "The truth is… I am Iron Man.", a: "Tony Stark" },
+      { t: "If you’re nothing without the suit, then you shouldn’t have it.", a: "Tony Stark" },
+      { t: "I can do this all day.", a: "Steve Rogers" },
+      { t: "The first and most oppressive lie ever uttered was the song of freedom.", a: "Loki" },
+      { t: "Everybody wants a happy ending. Right? But it doesn't always roll that way.", a: "Tony Stark" },
+      { t: "I assure you, brother, the sun will shine on us again.", a: "Loki" },
+      { t: "Life is an endless series of train wrecks with only brief, commercial-like breaks of happiness.", a: "Deadpool" },
+      { t: "We never lose our demons, Mordo. We only learn to live above them.", a: "The Ancient One" },
+      { t: "Arrogance and fear still keep you from learning the simplest and most significant lesson of all: it’s not about you.", a: "The Ancient One" },
+      { t: "You are a man looking at the world through a keyhole. You have spent your whole life trying to widen that keyhole, to see more, to know more. And now, on hearing that it can be widened, in ways you can't imagine, you reject the possibility.", a: "The Ancient One" },
+      { t: "You cannot beat a river into submission. You have to surrender to its current and use its power as your own.", a: "The Ancient One" },
+      { t: "We don't get to choose our time. Death is what gives life meaning. To know your days are numbered.", a: "The Ancient One" },
+      { t: "Pain's an old friend.", a: "Doctor Strange" },
+      // --- ADDED MISSING QUOTES ---
+      { t: "No amount of money ever bought a second of time.", a: "Tony Stark" },
+      { t: "I am burdened with glorious purpose.", a: "Loki" },
+      { t: "No one bad is ever truly bad, and no one good is ever truly good.", a: "Loki" },
+      { t: "For you. For all of us… I will hold the universe together.", a: "Loki" },
+      { t: "You’re not broken. You’re hurt.", a: "Karen Page" },
+      { t: "You can’t fix what’s broken. You can only patch it up and hope it holds.", a: "Micro" },
+      { t: "A thing isn't beautiful because it lasts.", a: "Vision" },
+      { t: "I know what it’s like to lose. To feel so desperately that you’re right, yet to fail nonetheless.", a: "Thanos" },
+      { t: "In times of crisis, the wise build bridges, while the foolish build barriers.", a: "T'Challa" },
+      { t: "The world has changed. None of us can go back. All we can do is our best, and sometimes the best that we can do is to start over.", a: "Peggy Carter" },
+    ];
+
+    const $text = document.getElementById('quoteText');
+    const $author = document.getElementById('quoteAuthor');
+
+    let lastIndex = -1;
+
+    function getRandomIndex() {
+      let newIndex;
+      do {
+        newIndex = Math.floor(Math.random() * quotes.length);
+      } while (newIndex === lastIndex);
+      lastIndex = newIndex;
+      return newIndex;
+    }
+
+    function render() {
+      const q = quotes[getRandomIndex()];
+      $text.classList.remove("show");
+      $author.classList.remove("show");
+
+      setTimeout(() => {
+        $text.textContent = q.t;
+        $author.textContent = q.a;
+        $text.classList.add("show");
+        $author.classList.add("show");
+      }, 500);
+    }
+
+    render();
+    setInterval(render, INTERVAL);
+  </script>
+</body>
+</html>
+
+
